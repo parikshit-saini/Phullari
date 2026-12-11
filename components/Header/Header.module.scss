@@ -1,0 +1,148 @@
+@use 'abstracts' as *;
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  color: $white;
+  transition: background 0.5s $ease, color 0.5s $ease, box-shadow 0.5s $ease;
+
+  &[data-scrolled='true'] {
+    background: rgba($offwhite, 0.82);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    color: $charcoal;
+    box-shadow: 0 1px 0 $line;
+  }
+}
+
+.inner {
+  @include container(1440px);
+  height: $header-h;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  @include focus-ring(currentColor);
+}
+
+.mark { display: grid; color: currentColor; }
+
+.word {
+  display: flex;
+  flex-direction: column;
+  font-family: $font-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+
+  small {
+    font-family: $font-sans;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 0.3rem;
+  }
+}
+
+.nav {
+  display: none;
+
+  @include up(xl) { display: block; }
+
+  ul { display: flex; gap: 2.1rem; }
+}
+
+.link {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding-block: 0.4rem;
+  opacity: 0.86;
+  transition: opacity 0.3s;
+  @include focus-ring(currentColor);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s $ease;
+  }
+
+  &:hover, &[aria-current='page'] {
+    opacity: 1;
+    &::after { transform: scaleX(1); transform-origin: left; }
+  }
+}
+
+.actions { display: flex; align-items: center; gap: 0.75rem; }
+
+.cta {
+  display: none !important;
+  @include up(md) { display: inline-flex !important; }
+}
+
+.burger {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  border-color: rgba(128, 128, 128, 0.35);
+  @include focus-ring(currentColor);
+
+  @include up(xl) { display: none; }
+}
+
+.mobile {
+  position: fixed;
+  inset: $header-h 0 0 0;
+  background: $forest;
+  color: $white;
+  padding: 2rem $gutter 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+
+  ul { display: flex; flex-direction: column; }
+
+  li { border-bottom: 1px solid $line-on-dark; }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+    font-family: $font-serif;
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.1;
+
+    &[aria-current='page'] { color: $beige; }
+
+    span {
+      font-family: $font-sans;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      opacity: 0.55;
+    }
+  }
+
+  > a { align-self: flex-start; margin-top: 2rem; }
+
+  @include up(xl) { display: none; }
+}

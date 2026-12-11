@@ -1,0 +1,78 @@
+@use 'abstracts' as *;
+
+.section {
+  display: grid;
+  background: $beige-soft;
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+    min-height: 92vh;
+  }
+}
+
+.media {
+  position: relative;
+  min-height: 62vw;
+
+  @include up(lg) { min-height: auto; }
+}
+
+.mask {
+  @include cover;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+  padding: $section-space $gutter;
+
+  @include up(lg) { padding-inline: clamp(3rem, 6vw, 7rem); }
+}
+
+.features {
+  display: grid;
+  gap: 1px;
+  background: rgba($forest, 0.14);
+  border: 1px solid rgba($forest, 0.14);
+  border-radius: $radius;
+  overflow: hidden;
+
+  @include up(sm) { grid-template-columns: 1fr 1fr; }
+
+  li {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: $beige-soft;
+    transition: background 0.5s $ease;
+
+    @include hover { &:hover { background: $offwhite; } }
+  }
+
+  h3 {
+    font-family: $font-sans;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: $text-muted;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba($forest, 0.25);
+  color: $forest;
+}

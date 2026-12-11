@@ -1,0 +1,117 @@
+@use 'abstracts' as *;
+
+.know {
+  background: $forest;
+  color: $white;
+  padding-block: $section-space;
+  scroll-margin-top: $header-h;
+}
+
+.knowInner {
+  @include container;
+  display: grid;
+  gap: 3rem;
+
+  @include up(lg) { grid-template-columns: 0.8fr 1.6fr; align-items: start; }
+}
+
+.knowHead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  h2 {
+    @include display;
+    em { color: $beige; }
+  }
+}
+
+.label { @include eyebrow($beige); }
+
+.knowList {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up(md) { grid-template-columns: 1fr 1fr; }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    border-radius: $radius;
+    border: 1px solid $line-on-dark;
+    background: rgba($white, 0.04);
+  }
+
+  h3 { font-size: 1.7rem; }
+
+  p { color: $text-on-dark; line-height: 1.75; font-size: 0.96rem; }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: $beige;
+  color: $forest;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $beige;
+  margin-top: 0.3rem;
+
+  &:hover { color: $white; }
+}
+
+.strip {
+  @include section;
+  @include container;
+}
+
+.stripHead { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @include up(lg) { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 3 / 4.4;
+  border-radius: $radius;
+  overflow: hidden;
+  @include zoom-image;
+
+  @include up(lg) {
+    &[data-i='1'], &[data-i='3'] { margin-top: 3rem; }
+  }
+
+  &::after {
+    content: '';
+    @include cover;
+    background: linear-gradient(180deg, transparent 55%, rgba($charcoal, 0.7));
+  }
+
+  span {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1;
+    font-family: $font-serif;
+    font-size: 1.25rem;
+    color: $white;
+    line-height: 1.15;
+  }
+}

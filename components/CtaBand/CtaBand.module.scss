@@ -1,0 +1,41 @@
+@use 'abstracts' as *;
+
+.band {
+  position: relative;
+  overflow: hidden;
+  color: $white;
+  background: $charcoal;
+  padding-block: clamp(7rem, 16vw, 12rem);
+}
+
+.media {
+  @include cover;
+  inset: -12% 0;
+}
+
+.overlay {
+  @include cover;
+  background: radial-gradient(80% 80% at 50% 50%, rgba($charcoal, 0.5), rgba($charcoal, 0.15));
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  @include container(900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.title {
+  @include display(clamp(2.6rem, 6vw, 5rem));
+  em { color: $beige-soft; display: block; }
+}
+
+.text {
+  max-width: 480px;
+  color: $text-on-dark;
+  line-height: 1.75;
+}

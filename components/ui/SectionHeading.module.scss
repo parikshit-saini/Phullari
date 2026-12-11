@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-width: 760px;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.label { @include eyebrow; }
+
+.heading {
+  @include display;
+  color: $charcoal;
+
+  em { color: $forest; }
+}
+
+.intro {
+  max-width: 560px;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.8;
+  color: $text-muted;
+}
+
+.light {
+  .label { color: $beige; }
+  .heading { color: $white; em { color: $beige; } }
+  .intro { color: $text-on-dark; }
+}

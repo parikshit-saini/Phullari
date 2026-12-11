@@ -1,0 +1,429 @@
+@use 'abstracts' as *;
+
+// ─────────────────────────────────────────────────────────────
+// Hero slider: full-screen background crossfade, sliding text,
+// numbered dot bar and a side card carousel with a taller active card.
+// ─────────────────────────────────────────────────────────────
+
+.hero {
+  // Card sizing (desktop). Overridden per breakpoint below.
+  --w: 240px;
+  --gap: 22px;
+  --h: 320px;
+  --active-h: 410px;
+  --radius: 14px;
+  --overlay: 0.75;
+  --speed: 0.8s;
+
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  overflow: hidden;
+  color: $white;
+  background: $charcoal;
+
+  @include down(lg) {
+    --w: 160px;
+    --gap: 16px;
+    --h: 180px;
+    --active-h: 250px;
+  }
+
+  @include down(md) {
+    --w: 78px;
+    --gap: 10px;
+    --h: 80px;
+    --active-h: 105px;
+    --radius: 10px;
+  }
+}
+
+// ── Backgrounds ──────────────────────────────────────────────
+.backgrounds { @include cover; }
+
+.bg {
+  @include cover;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+
+  &[data-state='prev'] {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  &[data-state='forward'],
+  &[data-state='backward'] {
+    z-index: 2;
+    opacity: 1;
+    transform: scale(1);
+    animation: bgIn 1.1s ease-out;
+  }
+
+  &[data-state='backward'] { animation-name: bgInBack; }
+}
+
+@keyframes bgIn {
+  0% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bgInBack {
+  0% { opacity: 0; transform: scale(1.1) translateX(-2%); }
+  100% { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+.overlay {
+  @include cover;
+  z-index: 3;
+  background:
+    linear-gradient(90deg, rgba($charcoal, 0.78) 0%, rgba($charcoal, 0.45) 42%, rgba($charcoal, 0.1) 75%),
+    linear-gradient(180deg, rgba($charcoal, 0.5) 0%, transparent 25%, transparent 70%, rgba($charcoal, 0.6) 100%);
+
+  @include down(md) {
+    background: linear-gradient(180deg, rgba($charcoal, 0.55) 0%, rgba($charcoal, 0.15) 30%, rgba($charcoal, 0.65) 60%, rgba($charcoal, 0.9) 100%);
+  }
+}
+
+// ── Layout ───────────────────────────────────────────────────
+.inner {
+  position: relative;
+  z-index: 4;
+  @include container(1500px);
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-top: calc(#{$header-h} + 2rem);
+  padding-bottom: 3rem;
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+
+  @include up(md) {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  }
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.05fr);
+  }
+
+  @include down(md) {
+    grid-template-rows: 1fr auto auto;
+    row-gap: 1.6rem;
+    align-items: end;
+    padding-bottom: 2rem;
+  }
+}
+
+// ── Text ─────────────────────────────────────────────────────
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s $ease 0.2s, transform 1s $ease 0.2s;
+
+  .hero[data-loaded='true'] & { opacity: 1; transform: none; }
+}
+
+.changer {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.4s ease-in-out;
+}
+
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.changerItem {
+  // Fills the wrapper, so incoming/outgoing blocks travel the same distance and never overlap.
+  position: absolute;
+  inset: 0;
+}
+
+// Room for button focus rings and shadows inside the clipped area.
+.pad {
+  padding: 6px;
+  margin: -6px;
+}
+
+.label {
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.1rem;
+  border-radius: $radius-pill;
+  @include glass(rgba(255, 255, 255, 0.1), 10px);
+}
+
+.title {
+  font-family: $font-serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5.6vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.08em;
+  text-shadow: 0 2px 30px rgba($charcoal, 0.25);
+
+  em { display: block; color: $beige-soft; }
+}
+
+.text {
+  max-width: 470px;
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.75;
+  color: $text-on-dark;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 0.4rem;
+
+  @include down(md) {
+    a { min-height: 46px; font-size: 0.82rem; padding-left: 1.2rem; }
+    a > span:last-child { width: 36px; height: 36px; }
+  }
+}
+
+// ── Dot bar ──────────────────────────────────────────────────
+.bar {
+  --dot: 26px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: min(60vh, 440px);
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out 0.4s;
+
+  .hero[data-loaded='true'] & { opacity: 1; }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background: rgba($white, 0.3);
+    transform: translate(-50%, -50%);
+  }
+
+  @include down(md) {
+    flex-direction: row;
+    height: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-block: 2px;
+
+    &::before {
+      width: 100%;
+      height: 1px;
+    }
+  }
+}
+
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: $white;
+  color: $forest;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: scale(0.3);
+  transition: transform 0.3s ease-in-out, background 0.3s;
+  @include focus-ring($white);
+
+  span {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  @include hover { &:hover { transform: scale(0.55); } }
+
+  &[aria-selected='true'] {
+    transform: scale(1);
+    background: $beige;
+    span { opacity: 1; }
+  }
+}
+
+// ── Side card carousel ───────────────────────────────────────
+.side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  opacity: 0;
+  transform: translateX(100px);
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+
+  .hero[data-loaded='true'] & { opacity: 1; transform: none; }
+
+  @include down(md) { gap: 1rem; }
+}
+
+.track {
+  position: relative;
+  height: var(--active-h);
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: left;
+  color: $white;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.18);
+  transform: translate(calc(var(--i) * (var(--w) + var(--gap))), -50%);
+  transition:
+    transform var(--speed) cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.3s ease-in-out 0.2s,
+    opacity 0.6s ease;
+  animation: cardIn 0.7s ease backwards;
+  @include focus-ring($white);
+
+  // Gradient for caption legibility.
+  &::before {
+    content: '';
+    @include cover;
+    z-index: 1;
+    background: linear-gradient(20deg, rgba(0, 0, 0, var(--overlay)) 0%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+  }
+
+  img { transition: transform 1.2s $ease, opacity 0.9s $ease; }
+
+  @include hover {
+    &:not([data-active='true']):hover img { transform: scale(1.08); }
+  }
+
+  &[data-active='true'] {
+    height: var(--active-h);
+    cursor: default;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  &[data-gone='true'] {
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform var(--speed) cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.3s ease;
+  }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cite {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  strong {
+    font-family: $font-serif;
+    font-weight: 500;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    line-height: 1.1;
+  }
+
+  small {
+    font-size: 0.72rem;
+    color: rgba($white, 0.75);
+  }
+
+  @include down(md) { display: none; }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out 0.5s;
+
+  .hero[data-loaded='true'] & { opacity: 1; }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: $white;
+  @include glass(rgba(255, 255, 255, 0.08), 10px);
+  transition: background 0.3s $ease, transform 0.3s $ease;
+  @include focus-ring($white);
+
+  @include hover { &:hover { background: rgba($white, 0.22); } }
+  &:active { transform: scale(0.94); }
+
+  @include down(md) { width: 42px; height: 42px; }
+}
+
+.counter {
+  margin-inline: 0.6rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: rgba($white, 0.7);
+
+  strong {
+    font-family: $font-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: $white;
+    letter-spacing: 0;
+  }
+}
+
+.progress {
+  position: relative;
+  display: block;
+  width: min(100%, 300px);
+  height: 2px;
+  background: rgba($white, 0.2);
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    inset: 0;
+    background: $beige;
+    transform-origin: left;
+    animation: progress linear forwards;
+
+    &[data-paused='true'] { animation-play-state: paused; }
+  }
+
+  @include down(md) { display: none; }
+}
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

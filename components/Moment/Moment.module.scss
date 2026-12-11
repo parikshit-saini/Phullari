@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+.section {
+  position: relative;
+  min-height: 110vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: $white;
+  background: $charcoal;
+}
+
+.media {
+  @include cover;
+  inset: -14% 0;
+}
+
+.overlay {
+  @include cover;
+  background: radial-gradient(70% 60% at 50% 50%, rgba($charcoal, 0.55), rgba($charcoal, 0.25) 70%),
+    linear-gradient(180deg, rgba($charcoal, 0.35), transparent 30%, transparent 70%, rgba($charcoal, 0.45));
+}
+
+.quote {
+  position: relative;
+  z-index: 1;
+  @include container(1100px);
+  text-align: center;
+
+  p {
+    font-family: $font-serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  em { color: $beige-soft; }
+
+  footer {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: $text-on-dark;
+  }
+}

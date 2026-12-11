@@ -1,0 +1,79 @@
+@use 'abstracts' as *;
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 52px;
+  padding: 0.4rem 0.45rem 0.4rem 1.6rem;
+  border-radius: $radius-pill;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color $dur $ease, background $dur $ease, border-color $dur $ease, transform $dur $ease;
+  @include focus-ring;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.6s $ease;
+  }
+
+  @include hover {
+    &:hover::before { transform: translateY(0); }
+    &:hover .icon { transform: rotate(45deg); }
+  }
+
+  &:active { transform: scale(0.98); }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: transform 0.6s $ease, background $dur $ease, color $dur $ease;
+}
+
+.light {
+  background: $white;
+  color: $charcoal;
+  &::before { background: $beige; }
+  .icon { background: $forest; color: $white; }
+}
+
+.dark {
+  background: $forest;
+  color: $white;
+  &::before { background: $charcoal; }
+  .icon { background: rgba($white, 0.14); color: $white; }
+}
+
+.ghost {
+  @include glass(rgba(255, 255, 255, 0.1), 12px);
+  color: $white;
+  &::before { background: rgba($white, 0.18); }
+  .icon { background: rgba($white, 0.16); }
+}
+
+.outline {
+  border: 1px solid rgba($charcoal, 0.25);
+  color: $charcoal;
+  &::before { background: $charcoal; }
+  .icon { background: $charcoal; color: $white; }
+
+  @include hover {
+    &:hover { color: $white; }
+    &:hover .icon { background: $white; color: $charcoal; }
+  }
+}

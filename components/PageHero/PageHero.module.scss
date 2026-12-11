@@ -1,0 +1,81 @@
+@use 'abstracts' as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 78svh;
+  overflow: hidden;
+  color: $white;
+  background: $charcoal;
+
+  @include up(lg) { min-height: 82vh; }
+}
+
+.compact {
+  min-height: 60svh;
+  @include up(lg) { min-height: 64vh; }
+}
+
+.media {
+  @include cover;
+  inset: -2% 0 -12% 0;
+  will-change: transform;
+}
+
+.overlay {
+  @include cover;
+  background: linear-gradient(180deg, rgba($charcoal, 0.55) 0%, rgba($charcoal, 0.1) 35%, rgba($charcoal, 0.25) 60%, rgba($charcoal, 0.85) 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  @include container;
+  padding-top: calc(#{$header-h} + 3rem);
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba($white, 0.75);
+
+  a { transition: color 0.3s; &:hover { color: $white; } }
+  span { color: $beige; }
+}
+
+.title {
+  font-family: $font-serif;
+  font-weight: 500;
+  font-size: clamp(2.8rem, 7.5vw, 6.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+
+  em { color: $beige-soft; display: inline-block; }
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+
+  > span { display: inline-block; }
+}
+
+.intro {
+  max-width: 520px;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.75;
+  color: $text-on-dark;
+}
