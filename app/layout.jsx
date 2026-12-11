@@ -34,7 +34,7 @@ export const metadata = {
     images: [images.hero.src],
   },
   robots: { index: true, follow: true },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/favicon.svg` },
 };
 
 export const viewport = {

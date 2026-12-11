@@ -1,4 +1,5 @@
 import { site } from '@/data/websiteContent';
+export const dynamic = 'force-static';
 import { routes } from '@/lib/seo';
 
 export default function sitemap() {

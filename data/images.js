@@ -13,8 +13,10 @@
  *     of which building is which. Swap the files if it's the other way round.
  */
 
-const p = (name) => `/images/photos/${name}.jpg`;
-const w = (name) => `/images/wide/${name}.jpg`;
+// next/image does not add basePath to src strings, so prefix it here (GitHub Pages sub-path).
+const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const p = (name) => `${base}/images/photos/${name}.jpg`;
+const w = (name) => `${base}/images/wide/${name}.jpg`;
 
 export const images = {
   // ── Banners ─────────────────────────────────────────────
