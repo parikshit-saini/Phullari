@@ -9,7 +9,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { RevealGroup, itemVariants } from '@/components/ui/Reveal';
 import styles from './ExperienceSection.module.scss';
 
-const areas = ['farm', 'lawn', 'badm', 'seat', 'view'];
+const areas = ['farm', 'lawn', 'badm', 'seat', 'view', 'trek'];
 
 export default function ExperienceSection({ preview = false }) {
   return (

@@ -17,6 +17,8 @@
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const p = (name) => `${base}/images/photos/${name}.jpg`;
 const w = (name) => `${base}/images/wide/${name}.jpg`;
+// Owner-supplied photos of the rooms, common room and treks (Dec 2026).
+const h = (folder, n) => `${base}/images/hotel_images/${folder}/${folder}-${String(n).padStart(2, '0')}.jpg`;
 
 export const images = {
   // ── Banners ─────────────────────────────────────────────
@@ -44,16 +46,17 @@ export const images = {
   about: { src: p('spring-0943'), alt: 'Stone houses and outdoor seating at Phullari in spring', position: '50% 70%' },
   aboutDetail: { src: p('summer-5813'), alt: 'Red roses climbing beside a stone wall and white wooden doors', position: '50% 50%' },
 
-  mudRooms: { src: w('spring-0932'), alt: 'Traditional stone-and-mud house with a slate roof under spring blossom', position: '50% 70%' },
-  cottage: { src: p('spring-0527'), alt: 'Wooden cottage with white steps, wrapped in climbing greenery', position: '50% 55%' },
+  mudRooms: { src: h('mud-rooms', 1), alt: 'Mud room with a double bed, striped throw and jute rug', position: '50% 55%' },
+  cottage: { src: h('cottage', 0), alt: 'Private cottage bedroom with a pine ceiling and woven rug', position: '50% 60%' },
 
   farmland: { src: p('autumn-1318'), alt: 'Marigolds and green fields below forested mountains', position: '50% 55%' },
   lawn: { src: p('spring-0381'), alt: 'Green terraced lawn with wooden fencing under clear sky', position: '50% 65%' },
   badminton: { src: p('spring-0521'), alt: 'Open lawn scattered with clover', position: '50% 40%' },
   seating: { src: p('autumn-0497'), alt: 'Outdoor chairs under a pergola facing the mountains', position: '50% 65%' },
   views: { src: w('autumn-1463'), alt: 'A Himalayan peak glowing pink at sunset', position: '50% 40%' },
+  trekking: { src: h('trekking', 3), alt: 'A hiker looking out over forested ridges and blue sky', position: '50% 45%' },
 
-  commonRoom: { src: p('summer-1361'), alt: 'Stone house wrapped in roses under a moonlit sky', position: '50% 55%' },
+  commonRoom: { src: h('common-room', 9), alt: 'The common room with floor cushions, a live-edge table, books and a projector', position: '50% 60%' },
   location: { src: p('winter-cabin-2'), alt: 'Wooden cabin on a snowy slope under a blue winter sky', position: '50% 45%' },
 };
 
@@ -74,7 +77,7 @@ export const heroSlides = [
       position: '50% 55%',
       mobile: { src: p('spring-0943'), position: '50% 72%' },
     },
-    card: { src: p('spring-0527'), alt: 'Wooden cottage with white steps and climbing greenery', position: '50% 55%' },
+    card: { src: h('mud-rooms', 5), alt: 'A mud room with a checked bedspread and wooden shelf', position: '50% 55%' },
   },
   {
     bg: {
@@ -105,6 +108,26 @@ export const heroSlides = [
   },
 ];
 
+/** Slideshow photos for each stay card (keys match stay.options[].id in websiteContent.js). */
+export const roomPhotos = {
+  'mud-rooms': [
+    { src: h('mud-rooms', 1), alt: 'Mud room with a double bed, striped throw and jute rug', position: '50% 55%' },
+    { src: h('mud-rooms', 2), alt: 'Sunlit mud room with a teal bedspread and a shelf of clay pots', position: '50% 55%' },
+    { src: h('mud-rooms', 5), alt: 'Mud room with a checked bedspread and a lantern above the bed', position: '50% 60%' },
+    { src: h('mud-rooms', 6), alt: 'Mud room with a red-and-striped bed, wardrobe and fan', position: '50% 62%' },
+    { src: h('mud-rooms', 8), alt: 'Bed beneath a shelf of copper bowls in a whitewashed mud room', position: '50% 60%' },
+    { src: h('mud-rooms', 9), alt: 'Mud room in warm evening lamplight', position: '50% 60%' },
+    { src: h('mud-rooms', 10), alt: 'Double bed with a woven wall hanging and lantern', position: '50% 60%' },
+  ],
+  cottage: [
+    { src: h('cottage', 0), alt: 'Private cottage bedroom with a pine ceiling and woven rug', position: '50% 60%' },
+    { src: h('cottage', 3), alt: 'Cottage bedroom with a patterned bedspread, round rug and hill views', position: '50% 60%' },
+    { src: h('cottage', 2), alt: 'Cottage bed, wooden wardrobe and window onto the trees', position: '50% 62%' },
+    { src: h('cottage', 4), alt: 'The cottage bed dressed in blue, with a pendant lamp above', position: '50% 62%' },
+    { src: h('cottage', 1), alt: 'Cottage bed beside a window looking out to the mountains', position: '50% 55%' },
+  ],
+};
+
 /** Photos shown in the "Around the property" strip on the Stay page. */
 export const stayDetails = [
   { src: p('summer-1427'), alt: 'Pink roses climbing a stone wall beside a garden bench', caption: 'Stone walls & climbing roses', position: '50% 50%' },
@@ -124,6 +147,36 @@ export const teaserImages = [
 
 /** Full gallery, grouped by season (filters are built from `season`). */
 export const galleryImages = [
+  ...[
+    [h('mud-rooms', 1), 1280, 960, 'Mud room', 'Mud room with a double bed, striped throw and jute rug'],
+    [h('mud-rooms', 2), 1280, 960, 'Morning sun', 'Sunlit mud room with a teal bedspread and clay pots on the shelf'],
+    [h('mud-rooms', 5), 960, 1280, 'Mud walls, warm light', 'Mud room with a checked bedspread and a lantern above the bed'],
+    [h('mud-rooms', 6), 960, 1280, 'Room to unpack', 'Mud room with a wardrobe, bed and fan'],
+    [h('mud-rooms', 8), 960, 1280, 'Copper and clay', 'Bed beneath a shelf of copper bowls in a whitewashed mud room'],
+    [h('mud-rooms', 9), 960, 1280, 'Lamplight', 'Mud room in warm evening lamplight'],
+    [h('cottage', 0), 960, 1280, 'The private cottage', 'Cottage bedroom with a pine ceiling and woven rug'],
+    [h('cottage', 3), 960, 1280, 'Cottage mornings', 'Cottage bedroom with a patterned bedspread and round rug'],
+    [h('cottage', 2), 960, 1280, 'Pine and plaster', 'Cottage bed, wooden wardrobe and window onto the trees'],
+    [h('cottage', 4), 960, 1280, 'Ready for you', 'The cottage bed dressed in blue under a pendant lamp'],
+  ].map(([src, width, height, caption, alt]) => ({ src, season: 'Rooms', caption, alt, width, height })),
+  ...[
+    [h('common-room', 9), 960, 1280, 'The common room', 'Floor cushions and a live-edge table in the common room'],
+    [h('common-room', 0), 720, 1280, 'Movie night', 'A film playing on the projector screen at night'],
+    [h('common-room', 2), 672, 887, 'Tea and a film', 'Two cups of tea in front of the projector screen'],
+    [h('common-room', 3), 1280, 1280, 'Dusk through the glass', 'Cushioned seating facing glass walls and the mountains at dusk'],
+    [h('common-room', 7), 958, 1280, 'Lit up at night', 'The glass-walled common room glowing at night with a film on screen'],
+    [h('common-room', 8), 960, 1280, 'Evening glow', 'Guests in the common room as the sky fades outside'],
+    [h('common-room', 10), 960, 1280, 'Window seat', 'A day bed by a big window looking out at the mountains'],
+    [h('common-room', 13), 1156, 867, 'Books and cushions', 'Bookshelf, framed photos and cushions in the common room'],
+    [h('common-room', 4), 960, 1280, 'House guard', 'A Labrador sitting on the rug by the glass doors at night'],
+    [h('common-room', 1), 720, 1280, 'Reading corner', 'Low seating, a lamp and a shelf of books'],
+  ].map(([src, width, height, caption, alt]) => ({ src, season: 'Common Room', caption, alt, width, height })),
+  ...[
+    [h('trekking', 3), 1024, 1280, 'Above the forest', 'A hiker looking out over forested ridges'],
+    [h('trekking', 0), 960, 1280, 'Forest trail', 'A hiker on a leaf-covered trail through the forest'],
+    [h('trekking', 2), 960, 1280, 'Into the green', 'Two friends on a narrow trail through dense greenery'],
+    [h('trekking', 1), 720, 1280, 'Walking into the mist', 'A hiker walking towards a lone tree in the mist'],
+  ].map(([src, width, height, caption, alt]) => ({ src, season: 'Trekking', caption, alt, width, height })),
   { src: p('spring-0534'), season: 'Spring', caption: "Blossom at sunset", alt: "Pink fruit blossom on the hillside with the sun setting behind Himalayan ridges", width: 1125, height: 2000 },
   { src: p('spring-0932'), season: 'Spring', caption: "Stone walls, slate roof", alt: "Traditional stone house with a slate roof framed by spring blossom", width: 1125, height: 2000 },
   { src: p('spring-0527'), season: 'Spring', caption: "The wooden cabin", alt: "Wooden cabin with white steps, wrapped in climbing greenery", width: 1125, height: 2000 },

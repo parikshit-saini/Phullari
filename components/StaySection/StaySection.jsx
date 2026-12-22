@@ -3,8 +3,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Info } from 'lucide-react';
 import { stay } from '@/data/websiteContent';
-import { images } from '@/data/images';
-import Photo from '@/components/ui/Photo';
+import { roomPhotos } from '@/data/images';
+import RoomSlides from './RoomSlides';
+import AirbnbIcon from './AirbnbIcon';
 import Button from '@/components/ui/Button';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
@@ -44,7 +45,7 @@ export default function StaySection({ preview = false, headingAs = 'h2' }) {
             aria-labelledby={`${opt.id}-title`}
           >
             <div className={styles.media}>
-              <Photo image={images[opt.imageKey]} sizes="(min-width: 1024px) 50vw, 92vw" />
+              <RoomSlides photos={roomPhotos[opt.id]} name={opt.name} sizes="(min-width: 1024px) 50vw, 92vw" />
               <span className={styles.badge}>{opt.eyebrow}</span>
             </div>
 
@@ -60,9 +61,18 @@ export default function StaySection({ preview = false, headingAs = 'h2' }) {
                   </li>
                 ))}
               </ul>
-              <Button href={`/contact?stay=${encodeURIComponent(opt.preference)}`} variant="outline">
-                {opt.cta}
-              </Button>
+              <div className={styles.actions}>
+                <Button href={`/contact?stay=${encodeURIComponent(opt.preference)}`} variant="outline">
+                  {opt.cta}
+                </Button>
+                {opt.airbnb && (
+                  <a href={opt.airbnb} target="_blank" rel="noopener noreferrer" className={styles.airbnb}>
+                    <AirbnbIcon />
+                    View on Airbnb
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
             </div>
           </motion.article>
         ))}

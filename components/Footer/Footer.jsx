@@ -53,7 +53,7 @@ export default function Footer() {
         <ul className={styles.social}>
           {contact.social.map((s) => (
             <li key={s.label}>
-              <a href={s.href} aria-label={`${s.label} (coming soon)`}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${site.shortName} on ${s.label} (opens in a new tab)`}>
                 {s.label}
               </a>
             </li>

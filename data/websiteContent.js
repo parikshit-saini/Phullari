@@ -14,18 +14,17 @@ export const site = {
 };
 
 export const contact = {
-  // PLACEHOLDERS: replace with real details. Digits only for WhatsApp (country code first).
-  phoneDisplay: '+91 XXXXX XXXXX',
-  phoneHref: 'tel:+910000000000',
-  whatsappNumber: '910000000000',
-  email: 'hello@phullarihomestay.com',
+  // Digits only for WhatsApp (country code first).
+  phoneDisplay: '+91 88604 88709',
+  phoneHref: 'tel:+918860488709',
+  whatsappNumber: '918860488709',
+  email: 'phullari@gmail.com',
   addressLines: ['Phullari Homestay', 'Kanatal, Tehri Garhwal', 'Uttarakhand, India'],
   social: [
-    { label: 'Instagram', href: '#' }, // PLACEHOLDER
-    { label: 'Facebook', href: '#' }, // PLACEHOLDER
-    { label: 'YouTube', href: '#' }, // PLACEHOLDER
+    { label: 'Instagram', href: 'https://www.instagram.com/phullari_homestay/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/phullarihomestay/' },
   ],
-  isPlaceholder: true, // set to false once real details are filled in
+  isPlaceholder: false,
 };
 
 export const navLinks = [
@@ -62,16 +61,16 @@ export const pages = {
     label: 'Experiences & Activities',
     lead: 'Slow days,',
     accent: 'open skies.',
-    intro: 'Farmland to wander, a lawn to play on, seats with a view and a cozy common room for the evenings.',
+    intro: 'Farmland to wander, forest trails to walk, a lawn to play on and a cozy common room for the evenings.',
     seoTitle: 'Experiences & Activities',
     seoDescription:
-      'Farmland walks, an open lawn, badminton, outdoor seating with mountain views and a common room with a mini theatre, books and games at Phullari Homestay.',
+      'Farmland walks, forest treks, an open lawn, badminton, outdoor seating with mountain views and a common room with a mini theatre, books and games at Phullari Homestay.',
   },
   gallery: {
     label: 'Gallery',
     lead: 'Every season',
     accent: 'tells a story.',
-    intro: 'Spring blossom, summer roses, golden autumn sunrises and winter snow. These are real moments from Phullari through the year.',
+    intro: 'Our rooms, the common room, forest treks and every season on the hillside. These are real moments from Phullari through the year.',
     seoTitle: 'Gallery: Seasonal Photographs',
     seoDescription:
       'Photographs of Phullari Homestay in Kanatal through spring, summer, autumn and winter: mountain views, gardens, rooms and outdoor spaces.',
@@ -194,6 +193,7 @@ export const stay = {
       details: ['4 cozy rooms', 'Traditional mud-house styling', '3 common washrooms, shared and outside the rooms'],
       cta: 'Enquire about the Mud Rooms',
       preference: 'Mud Rooms',
+      airbnb: 'https://www.airbnb.co.in/rooms/34500779',
     },
     {
       id: 'cottage',
@@ -206,6 +206,7 @@ export const stay = {
       details: ['Independent, standalone cottage', 'Additional privacy', 'Peaceful mountain retreat'],
       cta: 'Enquire about the Cottage',
       preference: 'Private Cottage',
+      airbnb: 'https://www.airbnb.co.in/rooms/630675319065029892',
     },
   ],
   moreLink: { label: 'See the rooms', href: '/stay' },
@@ -242,6 +243,7 @@ export const experiences = {
     { imageKey: 'badminton', title: 'Badminton Area', text: 'Pick up a racquet and start a friendly match with the mountains as your backdrop.' },
     { imageKey: 'seating', title: 'Outdoor Seating', text: 'Find a quiet seat, settle in and let the hours drift by with a book or good company.' },
     { imageKey: 'views', title: 'Mountain & Valley Views', text: 'Watch light move across the valley from morning to evening. It never looks the same twice.' },
+    { imageKey: 'trekking', title: 'Forest Treks', text: 'Set out on foot from the hillside along forest trails and open ridges, with wide views across the ranges.' },
   ],
 };
 
@@ -281,7 +283,7 @@ export const gallery = {
   teaserLabel: 'Through the seasons',
   teaserLead: 'Life on',
   teaserAccent: 'the hillside.',
-  allLabel: 'All seasons',
+  allLabel: 'All photos',
 };
 
 export const location = {

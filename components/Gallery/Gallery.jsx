@@ -9,7 +9,8 @@ import Photo from '@/components/ui/Photo';
 import Lightbox from './Lightbox';
 import styles from './Gallery.module.scss';
 
-const SEASON_ORDER = ['Spring', 'Summer', 'Autumn', 'Winter'];
+// Filter order: places first, then the seasons. Each photo's `season` field holds its filter.
+const SEASON_ORDER = ['Rooms', 'Common Room', 'Trekking', 'Spring', 'Summer', 'Autumn', 'Winter'];
 
 export default function Gallery() {
   const [filter, setFilter] = useState('All');
@@ -24,7 +25,7 @@ export default function Gallery() {
 
   return (
     <section id="gallery" className={styles.section} aria-label="Photo gallery">
-      <div className={styles.filters} role="tablist" aria-label="Filter photos by season">
+      <div className={styles.filters} role="tablist" aria-label="Filter photos">
         {['All', ...seasons].map((s) => (
           <button
             key={s}
