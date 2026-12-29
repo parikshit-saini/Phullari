@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Photo from '@/components/ui/Photo';
@@ -8,13 +8,27 @@ import styles from './StaySection.module.scss';
 
 /**
  * Photo slideshow for a stay card: arrows, dots and swipe on touch screens.
+ * Advances on its own every AUTOPLAY_MS, pausing while the pointer or keyboard
+ * focus is on it, and not at all for visitors who prefer reduced motion.
  * Fills its positioned parent (the card's .media frame).
  */
+const AUTOPLAY_MS = 5000;
+
 export default function RoomSlides({ photos = [], name, sizes }) {
   const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const startX = useRef(null);
   const reduce = useReducedMotion();
   const count = photos.length;
+  const paused = hovered || focused || reduce || count < 2;
+
+  // Restarts on every change, so a manual step gets a full 5 s before the next one.
+  useEffect(() => {
+    if (paused) return undefined;
+    const t = setTimeout(() => setIndex((i) => (i + 1) % count), AUTOPLAY_MS);
+    return () => clearTimeout(t);
+  }, [index, paused, count]);
   if (!count) return null;
 
   const go = (step) => setIndex((i) => (i + step + count) % count);
@@ -38,6 +52,10 @@ export default function RoomSlides({ photos = [], name, sizes }) {
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => (startX.current = null)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
     >
       <AnimatePresence initial={false}>
         <motion.div
