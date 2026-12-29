@@ -115,7 +115,6 @@ export const heroSlides = [
 export const roomPhotos = {
   'mud-rooms': [
     { src: h('mud-rooms', 1), alt: 'Mud room with a double bed, striped throw and jute rug', position: '50% 55%' },
-    { src: h('mud-rooms', 2), alt: 'Sunlit mud room with a teal bedspread and a shelf of clay pots', position: '50% 55%' },
     { src: h('mud-rooms', 5), alt: 'Mud room with a checked bedspread and a lantern above the bed', position: '50% 60%' },
     { src: h('mud-rooms', 6), alt: 'Mud room with a red-and-striped bed, wardrobe and fan', position: '50% 62%' },
     { src: h('mud-rooms', 8), alt: 'Bed beneath a shelf of copper bowls in a whitewashed mud room', position: '50% 60%' },
@@ -152,7 +151,6 @@ export const teaserImages = [
 export const galleryImages = [
   ...[
     [h('mud-rooms', 1), 1280, 960, 'Mud room', 'Mud room with a double bed, striped throw and jute rug'],
-    [h('mud-rooms', 2), 1280, 960, 'Morning sun', 'Sunlit mud room with a teal bedspread and clay pots on the shelf'],
     [h('mud-rooms', 5), 960, 1280, 'Mud walls, warm light', 'Mud room with a checked bedspread and a lantern above the bed'],
     [h('mud-rooms', 6), 960, 1280, 'Room to unpack', 'Mud room with a wardrobe, bed and fan'],
     [h('mud-rooms', 8), 960, 1280, 'Copper and clay', 'Bed beneath a shelf of copper bowls in a whitewashed mud room'],
