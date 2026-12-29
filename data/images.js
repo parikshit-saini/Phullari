@@ -127,6 +127,8 @@ export const roomPhotos = {
     { src: h('cottage', 2), alt: 'Cottage bed, wooden wardrobe and window onto the trees', position: '50% 62%' },
     { src: h('cottage', 4), alt: 'The cottage bed dressed in blue, with a pendant lamp above', position: '50% 62%' },
     { src: h('cottage', 1), alt: 'Cottage bed beside a window looking out to the mountains', position: '50% 55%' },
+    { src: h('washrooms', 1), alt: 'Cottage washroom with a rain shower, geyser and a carved wooden mirror', position: '50% 50%' },
+    { src: h('washrooms', 2), alt: 'Cottage washroom with dark walls, a pine ceiling and a window at the far end', position: '50% 55%' },
   ],
 };
 
@@ -180,8 +182,8 @@ export const galleryImages = [
   ].map(([src, width, height, caption, alt]) => ({ src, season: 'Trekking', caption, alt, width, height })),
   ...[
     [h('washrooms', 0), 960, 1280, 'Washroom', 'Washroom with a pine ceiling, slate-tiled walls, a geyser and a pedestal basin'],
-    [h('washrooms', 1), 960, 1280, 'Hot water and a rain shower', 'Washroom with a rain shower, geyser and a carved wooden mirror'],
-    [h('washrooms', 2), 960, 1280, 'Clean and bright', 'Long washroom with dark walls, a pine ceiling and a window at the far end'],
+    [h('washrooms', 1), 960, 1280, 'Hot water and a rain shower', 'Cottage washroom with a rain shower, geyser and a carved wooden mirror'],
+    [h('washrooms', 2), 960, 1280, 'Clean and bright', 'Long cottage washroom with dark walls, a pine ceiling and a window at the far end'],
   ].map(([src, width, height, caption, alt]) => ({ src, season: 'Washrooms', caption, alt, width, height })),
   { src: p('spring-0534'), season: 'Spring', caption: "Blossom at sunset", alt: "Pink fruit blossom on the hillside with the sun setting behind Himalayan ridges", width: 1125, height: 2000 },
   { src: p('spring-0932'), season: 'Spring', caption: "Stone walls, slate roof", alt: "Traditional stone house with a slate roof framed by spring blossom", width: 1125, height: 2000 },
