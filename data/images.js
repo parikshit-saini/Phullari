@@ -89,6 +89,15 @@ export const heroSlides = [
   },
   {
     bg: {
+      src: h('common-room', 3),
+      alt: 'The common room at dusk, with a projector on the live-edge table and the mountains beyond the glass',
+      position: '50% 55%',
+      mobile: { src: h('common-room', 3), position: '30% 50%' },
+    },
+    card: { src: h('common-room', 7), alt: 'The glass-walled common room glowing at night with a film on the projector screen', position: '50% 45%' },
+  },
+  {
+    bg: {
       src: w('autumn-1371'),
       alt: 'The gazebo at sunrise with the valley in soft haze',
       position: '50% 55%',

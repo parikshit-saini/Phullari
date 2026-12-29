@@ -121,6 +121,15 @@ export const hero = {
       card: { title: 'The stay', sub: 'Mud rooms & a private cottage' },
     },
     {
+      label: 'Movie Nights',
+      lead: 'Films, books',
+      accent: 'and a glowing room.',
+      text: 'When the evening cools, gather in the glass-walled common room for a film on the projector, a board game or a quiet read.',
+      primary: { label: 'See the Common Room', href: '/experiences#common-room' },
+      secondary: { label: 'Plan Your Stay', href: '/contact' },
+      card: { title: 'Movie nights', sub: 'In the common room' },
+    },
+    {
       label: 'Slow Mornings',
       lead: 'Mornings worth',
       accent: 'waking up for.',
