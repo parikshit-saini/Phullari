@@ -23,13 +23,23 @@
 }
 
 .logo {
-  display: block;
+  position: relative;
+  display: inline-block;
   width: 168px;
-  padding: 0.6rem;
-  border-radius: $radius;
-  background: $white;
 
   img { display: block; width: 100%; height: auto; }
+}
+
+// Registered trade mark, set beside the top right of the wordmark.
+.reg {
+  position: absolute;
+  top: 30%;
+  left: 100%;
+  margin-left: 2px;
+  font-family: $font-sans;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: $beige;
 }
 
 .tagline {

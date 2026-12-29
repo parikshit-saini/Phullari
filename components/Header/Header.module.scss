@@ -33,14 +33,36 @@
 }
 
 .badge {
+  position: relative;
   display: block;
-  height: 68px;
-  padding: 4px 8px;
-  border-radius: 14px;
-  background: $white;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  height: 72px;
 
-  img { display: block; height: 100%; width: auto; }
+  img {
+    display: block;
+    height: 100%;
+    width: auto;
+    transition: opacity 0.5s $ease;
+  }
+
+  // Light lettering over the hero photo; dark lettering once the header turns light.
+  .onPhoto { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35)); }
+  .onLight { position: absolute; inset: 0; opacity: 0; }
+
+  .header[data-scrolled='true'] & {
+    .onPhoto { opacity: 0; }
+    .onLight { opacity: 1; }
+  }
+}
+
+// Registered trade mark, set beside the top right of the wordmark.
+.reg {
+  position: absolute;
+  top: 30%;
+  left: 100%;
+  margin-left: 1px;
+  font-family: $font-sans;
+  font-size: 0.7rem;
+  line-height: 1;
 }
 
 .word {

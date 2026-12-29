@@ -46,7 +46,9 @@ export default function Header() {
       <div className={styles.inner}>
         <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
           <span className={styles.badge}>
-            <img src={brandLogo.src} width={brandLogo.width} height={brandLogo.height} alt="" />
+            <img className={styles.onPhoto} src={brandLogo.lightSrc} width={brandLogo.width} height={brandLogo.height} alt="" />
+            <img className={styles.onLight} src={brandLogo.src} width={brandLogo.width} height={brandLogo.height} alt="" />
+            <span className={styles.reg} aria-hidden="true">®</span>
           </span>
         </Link>
 

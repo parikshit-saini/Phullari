@@ -20,8 +20,13 @@ const w = (name) => `${base}/images/wide/${name}.jpg`;
 // Owner-supplied photos of the rooms, common room and treks (Dec 2026).
 const h = (folder, n) => `${base}/images/hotel_images/${folder}/${folder}-${String(n).padStart(2, '0')}.jpg`;
 
-/** Brand logo (owner-supplied artwork, white background). */
-export const brandLogo = { src: `${base}/images/brand/phullari-logo.jpg`, width: 720, height: 662 };
+/** Brand logo (registered mark), transparent PNGs made from the owner-supplied artwork. */
+export const brandLogo = {
+  src: `${base}/images/brand/phullari-logo.png`, // dark lettering, for light backgrounds
+  lightSrc: `${base}/images/brand/phullari-logo-light.png`, // light lettering, for dark backgrounds and photos
+  width: 720,
+  height: 662,
+};
 
 export const images = {
   // ── Banners ─────────────────────────────────────────────

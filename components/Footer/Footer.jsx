@@ -11,7 +11,8 @@ export default function Footer() {
       <div className={styles.inner}>
         <div className={styles.brand}>
           <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
-            <img src={brandLogo.src} width={brandLogo.width} height={brandLogo.height} alt="" />
+            <img src={brandLogo.lightSrc} width={brandLogo.width} height={brandLogo.height} alt="" />
+            <span className={styles.reg} aria-hidden="true">®</span>
           </Link>
           <p className={styles.tagline}>{site.tagline}</p>
           <p className={styles.desc}>{footer.description}</p>
