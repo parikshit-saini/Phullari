@@ -94,7 +94,7 @@ export const heroSlides = [
       position: '50% 55%',
       mobile: { src: h('common-room', 3), position: '30% 50%' },
     },
-    card: { src: h('common-room', 7), alt: 'The glass-walled common room glowing at night with a film on the projector screen', position: '50% 45%' },
+    card: { src: h('common-room', 0), alt: 'A film playing on the projector screen in the common room at night', position: '50% 40%' },
   },
   {
     bg: {
