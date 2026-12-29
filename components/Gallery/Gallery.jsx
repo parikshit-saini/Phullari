@@ -10,7 +10,7 @@ import Lightbox from './Lightbox';
 import styles from './Gallery.module.scss';
 
 // Filter order: places first, then the seasons. Each photo's `season` field holds its filter.
-const SEASON_ORDER = ['Rooms', 'Common Room', 'Trekking', 'Spring', 'Summer', 'Autumn', 'Winter'];
+const SEASON_ORDER = ['Rooms', 'Washrooms', 'Common Room', 'Trekking', 'Spring', 'Summer', 'Autumn', 'Winter'];
 
 export default function Gallery() {
   const [filter, setFilter] = useState('All');

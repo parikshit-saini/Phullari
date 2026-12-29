@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
 import { contact, footer, site } from '@/data/websiteContent';
+import { brandLogo } from '@/data/images';
 import styles from './Footer.module.scss';
 
 export default function Footer() {
@@ -9,8 +10,8 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.word}>
-            Phullari
+          <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
+            <img src={brandLogo.src} width={brandLogo.width} height={brandLogo.height} alt="" />
           </Link>
           <p className={styles.tagline}>{site.tagline}</p>
           <p className={styles.desc}>{footer.description}</p>
@@ -48,7 +49,7 @@ export default function Footer() {
 
       <div className={styles.bottom}>
         <p>
-          © {year} {site.name}. All rights reserved.
+          © {year} {site.legalName}. All rights reserved.
         </p>
         <ul className={styles.social}>
           {contact.social.map((s) => (

@@ -32,7 +32,16 @@
   @include focus-ring(currentColor);
 }
 
-.mark { display: grid; color: currentColor; }
+.badge {
+  display: block;
+  height: 68px;
+  padding: 4px 8px;
+  border-radius: 14px;
+  background: $white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+
+  img { display: block; height: 100%; width: auto; }
+}
 
 .word {
   display: flex;

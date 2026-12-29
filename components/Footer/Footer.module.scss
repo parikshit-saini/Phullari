@@ -22,12 +22,14 @@
   max-width: 380px;
 }
 
-.word {
-  font-family: $font-serif;
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: $white;
-  line-height: 1;
+.logo {
+  display: block;
+  width: 168px;
+  padding: 0.6rem;
+  border-radius: $radius;
+  background: $white;
+
+  img { display: block; width: 100%; height: auto; }
 }
 
 .tagline {

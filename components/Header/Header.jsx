@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { navLinks, site } from '@/data/websiteContent';
+import { brandLogo } from '@/data/images';
 import Button from '@/components/ui/Button';
 import styles from './Header.module.scss';
 
@@ -44,15 +45,8 @@ export default function Header() {
     >
       <div className={styles.inner}>
         <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
-          <span className={styles.mark} aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30">
-              <path d="M2 26 L12 12 L17 19 L21 14 L30 26 Z" fill="currentColor" opacity="0.9" />
-              <circle cx="23" cy="8" r="2.6" fill="currentColor" opacity="0.6" />
-            </svg>
-          </span>
-          <span className={styles.word}>
-            Phullari
-            <small>Homestay · Kanatal</small>
+          <span className={styles.badge}>
+            <img src={brandLogo.src} width={brandLogo.width} height={brandLogo.height} alt="" />
           </span>
         </Link>
 

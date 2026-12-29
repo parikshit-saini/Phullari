@@ -20,6 +20,9 @@ const w = (name) => `${base}/images/wide/${name}.jpg`;
 // Owner-supplied photos of the rooms, common room and treks (Dec 2026).
 const h = (folder, n) => `${base}/images/hotel_images/${folder}/${folder}-${String(n).padStart(2, '0')}.jpg`;
 
+/** Brand logo (owner-supplied artwork, white background). */
+export const brandLogo = { src: `${base}/images/brand/phullari-logo.jpg`, width: 720, height: 662 };
+
 export const images = {
   // ── Banners ─────────────────────────────────────────────
   hero: {
@@ -177,6 +180,11 @@ export const galleryImages = [
     [h('trekking', 2), 960, 1280, 'Into the green', 'Two friends on a narrow trail through dense greenery'],
     [h('trekking', 1), 720, 1280, 'Walking into the mist', 'A hiker walking towards a lone tree in the mist'],
   ].map(([src, width, height, caption, alt]) => ({ src, season: 'Trekking', caption, alt, width, height })),
+  ...[
+    [h('washrooms', 0), 960, 1280, 'Washroom', 'Washroom with a pine ceiling, slate-tiled walls, a geyser and a pedestal basin'],
+    [h('washrooms', 1), 960, 1280, 'Hot water and a rain shower', 'Washroom with a rain shower, geyser and a carved wooden mirror'],
+    [h('washrooms', 2), 960, 1280, 'Clean and bright', 'Long washroom with dark walls, a pine ceiling and a window at the far end'],
+  ].map(([src, width, height, caption, alt]) => ({ src, season: 'Washrooms', caption, alt, width, height })),
   { src: p('spring-0534'), season: 'Spring', caption: "Blossom at sunset", alt: "Pink fruit blossom on the hillside with the sun setting behind Himalayan ridges", width: 1125, height: 2000 },
   { src: p('spring-0932'), season: 'Spring', caption: "Stone walls, slate roof", alt: "Traditional stone house with a slate roof framed by spring blossom", width: 1125, height: 2000 },
   { src: p('spring-0527'), season: 'Spring', caption: "The wooden cabin", alt: "Wooden cabin with white steps, wrapped in climbing greenery", width: 1125, height: 2000 },

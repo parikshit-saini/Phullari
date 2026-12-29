@@ -5,6 +5,7 @@
 
 export const site = {
   name: 'Phullari Homestay',
+  legalName: 'Phullari Hospitality Service', // shown in the footer copyright line
   shortName: 'Phullari',
   tagline: 'A little distance from everything.',
   url: 'https://www.phullarihomestay.com', // PLACEHOLDER: production domain
@@ -108,7 +109,7 @@ export const hero = {
       text: 'Escape the ordinary. Wake to wide valley views, earthy mud-walled rooms and the kind of quiet only the mountains can offer.',
       primary: { label: 'Discover Phullari', href: '#welcome' },
       secondary: { label: 'Explore Your Stay', href: '/stay' },
-      card: { title: 'Himalayan views', sub: 'From the outdoor seating' },
+      card: { title: 'Valley View / Sunset View', sub: 'From the outdoor seating' },
     },
     {
       label: 'Stay With Us',
