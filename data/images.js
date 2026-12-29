@@ -120,6 +120,7 @@ export const roomPhotos = {
     { src: h('mud-rooms', 8), alt: 'Bed beneath a shelf of copper bowls in a whitewashed mud room', position: '50% 60%' },
     { src: h('mud-rooms', 9), alt: 'Mud room in warm evening lamplight', position: '50% 60%' },
     { src: h('mud-rooms', 10), alt: 'Double bed with a woven wall hanging and lantern', position: '50% 60%' },
+    { src: h('washrooms', 0), alt: 'Mud rooms washroom with a pine ceiling, slate-tiled walls, a geyser and a pedestal basin', position: '50% 55%' },
   ],
   cottage: [
     { src: h('cottage', 0), alt: 'Private cottage bedroom with a pine ceiling and woven rug', position: '50% 60%' },
@@ -181,7 +182,7 @@ export const galleryImages = [
     [h('trekking', 1), 720, 1280, 'Walking into the mist', 'A hiker walking towards a lone tree in the mist'],
   ].map(([src, width, height, caption, alt]) => ({ src, season: 'Trekking', caption, alt, width, height })),
   ...[
-    [h('washrooms', 0), 960, 1280, 'Washroom', 'Washroom with a pine ceiling, slate-tiled walls, a geyser and a pedestal basin'],
+    [h('washrooms', 0), 960, 1280, 'Washroom', 'Mud rooms washroom with a pine ceiling, slate-tiled walls, a geyser and a pedestal basin'],
     [h('washrooms', 1), 960, 1280, 'Hot water and a rain shower', 'Cottage washroom with a rain shower, geyser and a carved wooden mirror'],
     [h('washrooms', 2), 960, 1280, 'Clean and bright', 'Long cottage washroom with dark walls, a pine ceiling and a window at the far end'],
   ].map(([src, width, height, caption, alt]) => ({ src, season: 'Washrooms', caption, alt, width, height })),
